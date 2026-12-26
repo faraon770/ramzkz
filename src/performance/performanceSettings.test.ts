@@ -15,4 +15,13 @@ describe('performance settings', () => {
     for (let i = 0; i < 30; i += 1) monitor.frame(1 / 60);
     expect(monitor.fps).toBeCloseTo(60, 0);
   });
+
+  it('ignores negative frame deltas instead of producing invalid FPS', () => {
+    const monitor = new FrameRateMonitor(0.5);
+    monitor.frame(-1);
+    expect(monitor.fps).toBe(0);
+    for (let i = 0; i < 30; i += 1) monitor.frame(1 / 60);
+    expect(Number.isFinite(monitor.fps)).toBe(true);
+    expect(monitor.fps).toBeCloseTo(60, 0);
+  });
 });

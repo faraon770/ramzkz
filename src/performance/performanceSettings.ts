@@ -45,8 +45,9 @@ export class FrameRateMonitor {
   private currentFps = 0;
   constructor(private readonly sampleSeconds = 0.5) {}
   frame(deltaSeconds: number): number {
+    if (!Number.isFinite(deltaSeconds) || deltaSeconds <= 0) return this.currentFps;
     this.frames += 1;
-    this.elapsed += Math.max(0, deltaSeconds);
+    this.elapsed += deltaSeconds;
     if (this.elapsed + Number.EPSILON >= this.sampleSeconds) {
       this.currentFps = this.frames / this.elapsed;
       this.frames = 0;
