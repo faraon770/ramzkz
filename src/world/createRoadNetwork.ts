@@ -1,7 +1,8 @@
 import * as THREE from 'three';
 import { RoadNetwork, RoadNetworkOptions, RoadSegmentDefinition, RoadSegmentKind } from './roadTypes';
 
-const roadMaterial = new THREE.MeshStandardMaterial({ color: 0x292d31, roughness: 0.92, metalness: 0.03 });
+const roadMaterial = new THREE.MeshStandardMaterial({ color: 0x1b2025, roughness: 0.62, metalness: 0.16, envMapIntensity: 1.1 });
+const wetRoadMaterial = new THREE.MeshBasicMaterial({ color: 0x3f5362, transparent: true, opacity: 0.12, blending: THREE.AdditiveBlending, depthWrite: false });
 const shoulderMaterial = new THREE.MeshStandardMaterial({ color: 0x53565a, roughness: 1 });
 const lineMaterial = new THREE.MeshStandardMaterial({ color: 0xe0c26e, roughness: 0.75, emissive: 0x241b08 });
 const barrierMaterial = new THREE.MeshStandardMaterial({ color: 0x8f969a, roughness: 0.55, metalness: 0.65 });
@@ -38,6 +39,9 @@ function placeSegment(segment: RoadSegmentDefinition): THREE.Group {
   const road = mesh(`road-surface:${segment.id}`, new THREE.BoxGeometry(segment.width, 0.16, segment.length), roadMaterial);
   road.position.y = -0.08;
   group.add(road);
+  const wetSheen = mesh(`wet-sheen:${segment.id}`, new THREE.BoxGeometry(segment.width * 0.96, 0.012, segment.length * 0.94), wetRoadMaterial);
+  wetSheen.position.y = 0.012;
+  group.add(wetSheen);
 
   const shoulderWidth = 0.45;
   for (const side of [-1, 1]) {
@@ -82,6 +86,11 @@ function addTunnel(group: THREE.Group, segment: RoadSegmentDefinition): void {
   arch.rotation.z = Math.PI / 2;
   arch.position.y = 2.8;
   group.add(arch);
+  for (let z = -segment.length / 2 + 5; z < segment.length / 2; z += 10) {
+    const lamp = mesh(`tunnel-lamp:${segment.id}:${z}`, new THREE.BoxGeometry(1.2, 0.08, 0.32), new THREE.MeshStandardMaterial({ color: 0xffd59a, emissive: 0xff7a22, emissiveIntensity: 2.2 }));
+    lamp.position.set(0, 5.05, z);
+    group.add(lamp);
+  }
   for (const z of [-segment.length / 2 + 2, segment.length / 2 - 2]) {
     const portal = mesh(`tunnel-portal:${segment.id}:${z}`, new THREE.BoxGeometry(segment.width + 2.2, 5.7, 0.6), tunnelMaterial);
     portal.position.set(0, 2.5, z);
