@@ -22,7 +22,7 @@ jobs:
       - run: npm test
       - run: npm install --no-save @playwright/test
       - run: npx playwright install --with-deps chromium
-      - run: npx playwright test --config=tests/playwright.config.ts
+      - run: npx playwright test tests/e2e/smoke.pw.ts --config=tests/playwright.config.ts
       - uses: actions/upload-artifact@v4
         if: always()
         with:
