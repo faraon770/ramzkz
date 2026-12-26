@@ -14,6 +14,7 @@ test.describe('RMZ KZ smoke journey', () => {
     await page.getByRole('button', { name: /ВЫЕХАТЬ/ }).click();
     await expect(page.locator('#scene')).toBeVisible();
     await expect(page.getByText('SAINA → MEDEU')).toBeVisible();
+    await page.screenshot({ path: 'test-results/rmz-drive.png', fullPage: true });
 
     await page.getByRole('button', { name: 'RMZ' }).click();
     await expect(page.locator('h1')).toContainText('Город. Скорость.');
