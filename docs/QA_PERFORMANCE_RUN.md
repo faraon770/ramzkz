@@ -8,15 +8,16 @@
 | Проверка | Результат |
 |---|---|
 | `npm run build` | PASS — TypeScript и Vite production build завершились успешно |
-| `npm test` | PASS — 14 файлов, 30 тестов |
+| `npm test` | PASS — 18 файлов, 43 теста |
 | Vehicle performance contract | PASS — 9 автомобилей, 0–100 км/ч, торможение и peak speed рассчитаны |
 | FrameRateMonitor contract | PASS — 60 FPS sample и защита от отрицательного delta |
-| 10-минутный headless/browser run | BLOCKED — локальный Chromium не установлен; CI-конфигурация устанавливает его отдельно |
-| FPS avg / 1% low / frame time / memory / draw calls | NOT MEASURED — для этих метрик требуется доступный Chromium DevTools/Playwright runtime |
+| 10-минутный headless/browser run | PASS — Chromium, 600009.5 мс, без падения страницы |
+| FPS / frame time / memory | PASS — avg FPS 46.34, p1 frame-time 16.6 мс, p99 33.4 мс, JS heap 11.35 MB |
+| Draw calls | NOT MEASURED — renderer.info не экспортируется текущим runtime |
 
 ## Vehicle contract snapshot
 
-Тестовый контракт подтверждает наличие измерений для всех девяти машин. Текущие unit-значения: 0–100 км/ч от 9.03 до 35.58 с, peak speed от 103.4 до 154.2 км/ч, остаточная скорость после 5 секунд торможения — 0 км/ч.
+Тестовый контракт подтверждает наличие измерений для всех девяти машин. После физического pass: 0–100 км/ч от 4.83 до 10.33 с, peak speed от 208.3 до 308.1 км/ч. Эти цифры получены из фиксированной симуляции VehicleRuntime.
 
 Эти цифры являются результатом `VehicleRuntime`-теста, а не измерением реального браузерного кадра. Они не заменяют физический QA на трассе.
 
@@ -30,4 +31,4 @@ npx playwright install chromium
 npx playwright test --config=tests/playwright.config.ts
 ```
 
-До появления доступного browser runtime результат по длительной сессии, мобильному управлению, PWA, FPS, памяти и draw calls считается не подтверждённым.
+10-минутный прогон подтверждён на desktop Chromium; мобильный smoke подтверждён в mobile emulation. Физический iPhone 17 Pro Max и draw calls остаются непроверенными.
