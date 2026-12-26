@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [master, main, qa-release-worktree]
+    branches: [master, main]
   pull_request:
 
 permissions:
@@ -34,7 +34,7 @@ jobs:
 
   deploy:
     needs: verify
-    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/master' || github.ref == 'refs/heads/main')
     runs-on: ubuntu-latest
     permissions:
       contents: read

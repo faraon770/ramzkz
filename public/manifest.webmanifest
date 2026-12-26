@@ -1,1 +1,1 @@
-{"name":"RMZ KZ","short_name":"RMZ KZ","start_url":"./","display":"fullscreen","orientation":"landscape","background_color":"#0b0d10","theme_color":"#d99a3d","lang":"ru","icons":[]}
+{"name":"RMZ KZ","short_name":"RMZ KZ","start_url":"./","scope":"./","display":"fullscreen","orientation":"landscape","background_color":"#0b0d10","theme_color":"#d99a3d","lang":"ru","icons":[{"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]}
