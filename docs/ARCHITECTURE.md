@@ -1,6 +1,6 @@
 # RMZ KZ — архитектура первого среза
 
-Сцена разделена на UI-слой и игровой runtime: `src/main.ts` сейчас объединяет orchestration для MVP; при расширении выделяются `core`, `engine`, `vehicles`, `world`, `ui`, `pwa`. Единицы физики — метры, секунды, кг и м/с. Физический фиксированный шаг и Rapier будут добавлены до второго среза.
+Сцена разделена на UI-слой и игровой runtime: `src/core` содержит fixed-timestep и vehicle contracts, `src/physics` — Rapier WASM adapter, а Three.js остаётся presentation layer. Единицы физики — метры, секунды, кг и м/с.
 
 ## Ограничения
 
