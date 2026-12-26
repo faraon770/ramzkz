@@ -6,10 +6,10 @@ test.describe('RMZ KZ smoke journey', () => {
     await expect(page.locator('h1')).toContainText('Город. Скорость.');
 
     await page.getByRole('button', { name: /ГАРАЖ/ }).click();
-    await expect(page.locator('h2')).toHaveText('BMW M5 E60');
+    await expect(page.locator('h2')).toHaveText('BMW E34 M5');
 
-    await page.getByRole('button', { name: '05' }).click();
-    await expect(page.locator('h2')).toHaveText('Toyota Supra A80');
+    await page.getByRole('button', { name: 'Toyota Camry XV80' }).click();
+    await expect(page.locator('h2')).toHaveText('Toyota Camry XV80');
 
     await page.getByRole('button', { name: /ВЫЕХАТЬ/ }).click();
     await expect(page.locator('#scene')).toBeVisible();
