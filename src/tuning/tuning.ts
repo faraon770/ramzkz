@@ -13,9 +13,16 @@ export function getTunedSpec(car: GarageCar): VehicleSpec {
   const base = VEHICLE_SPECS.find((spec) => spec.id === car.vehicleId);
   if (!base) throw new Error(`Unknown vehicle: ${car.vehicleId}`);
   const stage = car.customization.stage;
-  const powerMultiplier = 1 + stage * .12;
+  const powerMultiplier = [1, 1.08, 1.17, 1.27][stage];
   const gripMultiplier = 1 + stage * .025 + (car.customization.drivetrain === 'awd' ? .08 : 0);
-  return { ...base, powerKw: Math.round(base.powerKw * powerMultiplier), grip: Math.min(1.2, base.grip * gripMultiplier), drag: car.customization.drivetrain === 'awd' ? base.drag * 1.04 : base.drag };
+  return {
+    ...base,
+    powerKw: Math.round(base.powerKw * powerMultiplier),
+    peakTorqueNm: Math.round(base.peakTorqueNm * powerMultiplier),
+    grip: Math.min(1.2, base.grip * gripMultiplier),
+    drivetrainEfficiency: Math.min(.92, base.drivetrainEfficiency + stage * .01),
+    drag: car.customization.drivetrain === 'awd' ? base.drag * 1.04 : base.drag,
+  };
 }
 
 export function canUpgrade(car: GarageCar, nextStage: UpgradeStage): boolean { return nextStage > car.customization.stage && nextStage <= 3 && nextStage === car.customization.stage + 1; }
