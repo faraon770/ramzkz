@@ -1,4 +1,5 @@
 export type TrafficDirection = 'same' | 'oncoming';
+import type { TrafficAssetPackId } from './assets';
 
 export interface TrafficVehicleSpec {
   id: string;
@@ -24,6 +25,12 @@ export interface TrafficVehicle {
   brake: number;
   laneChange?: LaneChange;
   active: boolean;
+  /** Asset selection hook; absent local files must never trigger fake geometry. */
+  asset?: {
+    packId: TrafficAssetPackId;
+    variantId: string;
+    localUrl?: string;
+  };
 }
 
 export interface LaneChange {

@@ -1,4 +1,5 @@
 import { DEFAULT_TRAFFIC_CONFIG, getTrafficSpec } from './data';
+import { selectTrafficAsset } from './assets';
 import { isSpawnSafe } from './spawnSafety';
 import type { TrafficCollisionMetadata, TrafficConfig, TrafficDirection, TrafficPlayerSample, TrafficUpdateResult, TrafficVehicle } from './types';
 
@@ -20,7 +21,7 @@ export class TrafficManager {
     if (lane < 0 || lane >= laneCount || this.vehicles.length >= this.config.maxVehicles || !isSpawnSafe(positionM, lane, this.vehicles, player, this.config.safeSpawnGapM)) return null;
     const spec = getTrafficSpec(specId ?? this.randomSpecId());
     const baseSpeed = speedMps ?? Math.min(spec.maxSpeedMps, this.config.defaultSpeedLimitMps * (.78 + this.random() * .2));
-    const vehicle: TrafficVehicle = { id: `traffic-${++this.sequence}`, specId: spec.id, direction, lane, longitudinalM: positionM, lateralM: this.laneCenter(lane), speedMps: Math.max(0, baseSpeed), targetSpeedMps: baseSpeed, brake: 0, active: true };
+    const vehicle: TrafficVehicle = { id: `traffic-${++this.sequence}`, specId: spec.id, direction, lane, longitudinalM: positionM, lateralM: this.laneCenter(lane), speedMps: Math.max(0, baseSpeed), targetSpeedMps: baseSpeed, brake: 0, active: true, asset: selectTrafficAsset(spec.id) };
     this.vehicles.push(vehicle);
     return vehicle;
   }
