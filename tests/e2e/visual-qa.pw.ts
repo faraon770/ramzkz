@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import fs from 'node:fs';
 
-const screenshotDir = 'docs/screenshots/ui-camera';
+const screenshotDir = 'test-results/visual-qa';
 
 test.describe('RMZ KZ visual QA', () => {
   test.beforeEach(async ({ page }, testInfo) => {
@@ -48,7 +48,6 @@ test.describe('RMZ KZ visual QA', () => {
     await expect(page.locator('h2')).toBeVisible();
     await page.screenshot({ path: `${runDir}/garage-mobile.png`, fullPage: true });
   });
-
   test('captures compact HUD and every camera anchor', async ({ page }, testInfo) => {
     const runDir = `${screenshotDir}/${testInfo.project.name}`;
     await page.goto('/');
