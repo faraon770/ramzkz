@@ -1,12 +1,15 @@
 import * as THREE from 'three';
 import { RoadNetwork, RoadNetworkOptions, RoadSegmentDefinition, RoadSegmentKind } from './roadTypes';
+import { createSurfacePalette } from '../rendering/materials';
 
-const roadMaterial = new THREE.MeshStandardMaterial({ color: 0x1b2025, roughness: 0.62, metalness: 0.16, envMapIntensity: 1.1 });
-const wetRoadMaterial = new THREE.MeshBasicMaterial({ color: 0x3f5362, transparent: true, opacity: 0.12, blending: THREE.AdditiveBlending, depthWrite: false });
-const shoulderMaterial = new THREE.MeshStandardMaterial({ color: 0x53565a, roughness: 1 });
-const lineMaterial = new THREE.MeshStandardMaterial({ color: 0xe0c26e, roughness: 0.75, emissive: 0x241b08 });
-const barrierMaterial = new THREE.MeshStandardMaterial({ color: 0x8f969a, roughness: 0.55, metalness: 0.65 });
-const tunnelMaterial = new THREE.MeshStandardMaterial({ color: 0x34383a, roughness: 0.9 });
+const palette = createSurfacePalette({ wetness: 0.35, night: false });
+const roadMaterial = palette.asphalt;
+const wetRoadMaterial = palette.wetReflection;
+const shoulderMaterial = palette.concrete;
+const lineMaterial = palette.laneMarking;
+const barrierMaterial = new THREE.MeshPhysicalMaterial({ color: 0x9ca3a8, roughness: 0.42, metalness: 0.72, clearcoat: 0.22 });
+const tunnelMaterial = palette.tunnel;
+const lampMaterial = palette.emissiveLamp;
 
 const sequence: RoadSegmentKind[] = [
   'straight', 'straight', 'turn-right', 'narrowing', 'bridge', 'turn-left',
@@ -50,16 +53,30 @@ function placeSegment(segment: RoadSegmentDefinition): THREE.Group {
     group.add(shoulder);
   }
 
-  const laneWidth = segment.width / (segment.lanesPerDirection * 2);
-  for (let lane = 1; lane < segment.lanesPerDirection * 2; lane += 1) {
-    const divider = mesh(`lane-line:${segment.id}:${lane}`, new THREE.BoxGeometry(0.08, 0.025, segment.length * 0.9), lineMaterial);
-    divider.position.set(-segment.width / 2 + laneWidth * lane, 0.05, 0);
-    if (lane === segment.lanesPerDirection) {
-      divider.scale.z = 1;
-      divider.material = lineMaterial;
-      divider.position.y = 0.06;
-    }
-    group.add(divider);
+  const medianWidth = segment.medianWidth ?? 1.2;
+  const laneWidth = (segment.width - medianWidth) / (segment.lanesPerDirection * 2);
+  const leftRoadEdge = -segment.width / 2;
+  const medianLeft = -medianWidth / 2;
+  const medianRight = medianWidth / 2;
+  const laneCenters = (side: -1 | 1) => Array.from({ length: segment.lanesPerDirection }, (_, index) => {
+    const distance = laneWidth * (index + 0.5);
+    return side < 0 ? medianLeft - distance : medianRight + distance;
+  });
+  for (const [side, centers] of [[-1, laneCenters(-1)], [1, laneCenters(1)]] as const) {
+    centers.forEach((center, laneIndex) => {
+      const edgeLine = laneIndex === 0;
+      addDashedLine(group, `lane-line:${segment.id}:${side}:${laneIndex}`, center - (side * laneWidth / 2), segment.length, edgeLine ? 0.11 : 0.07, lineMaterial);
+    });
+  }
+  addSolidLine(group, `median-line:${segment.id}:left`, medianLeft, segment.length, 0.12, lineMaterial);
+  addSolidLine(group, `median-line:${segment.id}:right`, medianRight, segment.length, 0.12, lineMaterial);
+  const median = mesh(`median-barrier:${segment.id}`, new THREE.BoxGeometry(medianWidth, 0.42, segment.length), barrierMaterial);
+  median.position.y = 0.13;
+  group.add(median);
+  for (const side of [-1, 1] as const) {
+    const edge = side * (segment.width / 2 - 0.2);
+    addSolidLine(group, `shoulder-line:${segment.id}:${side}`, edge, segment.length, 0.12, lineMaterial);
+    addGuardRail(group, segment, side);
   }
 
   if (segment.kind === 'narrowing') addNarrowingArrows(group, segment, laneWidth);
@@ -67,6 +84,34 @@ function placeSegment(segment: RoadSegmentDefinition): THREE.Group {
   if (segment.kind === 'bridge') addBridge(group, segment);
   if (segment.kind === 'interchange') addInterchange(group, segment);
   return group;
+}
+
+function addDashedLine(group: THREE.Group, name: string, x: number, length: number, width: number, material: THREE.Material): void {
+  const dashLength = 3.2;
+  const gap = 5.2;
+  for (let z = -length / 2 + dashLength / 2; z < length / 2; z += dashLength + gap) {
+    const dash = mesh(`${name}:${Math.round(z)}`, new THREE.BoxGeometry(width, 0.025, dashLength), material);
+    dash.position.set(x, 0.05, z);
+    group.add(dash);
+  }
+}
+
+function addSolidLine(group: THREE.Group, name: string, x: number, length: number, width: number, material: THREE.Material): void {
+  const line = mesh(name, new THREE.BoxGeometry(width, 0.026, length), material);
+  line.position.set(x, 0.052, 0);
+  group.add(line);
+}
+
+function addGuardRail(group: THREE.Group, segment: RoadSegmentDefinition, side: -1 | 1): void {
+  const x = side * (segment.width / 2 + 0.48);
+  const rail = mesh(`guardrail-beam:${segment.id}:${side}`, new THREE.BoxGeometry(0.12, 0.34, segment.length), barrierMaterial);
+  rail.position.set(x, 0.72, 0);
+  group.add(rail);
+  for (let z = -segment.length / 2 + 3; z < segment.length / 2; z += 8) {
+    const post = mesh(`guardrail-post:${segment.id}:${side}:${Math.round(z)}`, new THREE.BoxGeometry(0.1, 0.75, 0.1), barrierMaterial);
+    post.position.set(x, 0.36, z);
+    group.add(post);
+  }
 }
 
 function addNarrowingArrows(group: THREE.Group, segment: RoadSegmentDefinition, laneWidth: number): void {
@@ -87,7 +132,7 @@ function addTunnel(group: THREE.Group, segment: RoadSegmentDefinition): void {
   arch.position.y = 2.8;
   group.add(arch);
   for (let z = -segment.length / 2 + 5; z < segment.length / 2; z += 10) {
-    const lamp = mesh(`tunnel-lamp:${segment.id}:${z}`, new THREE.BoxGeometry(1.2, 0.08, 0.32), new THREE.MeshStandardMaterial({ color: 0xffd59a, emissive: 0xff7a22, emissiveIntensity: 2.2 }));
+    const lamp = mesh(`tunnel-lamp:${segment.id}:${z}`, new THREE.BoxGeometry(1.2, 0.08, 0.32), lampMaterial);
     lamp.position.set(0, 5.05, z);
     group.add(lamp);
   }
@@ -126,6 +171,7 @@ export function createRoadNetwork(options: RoadNetworkOptions = {}): RoadNetwork
   const laneWidth = options.laneWidth ?? 3.5;
   const segmentLength = options.segmentLength ?? 70;
   const segmentCount = Math.max(1, options.segmentCount ?? sequence.length);
+  const medianWidth = 1.2;
   const nextRandom = random(options.seed ?? 20261226);
   const group = new THREE.Group();
   group.name = 'rmz-road-network';
@@ -139,7 +185,7 @@ export function createRoadNetwork(options: RoadNetworkOptions = {}): RoadNetwork
     const turn = kind === 'turn-left' ? -0.13 : kind === 'turn-right' ? 0.13 : 0;
     yaw += turn;
     const pitch = kind === 'bridge' ? 0.035 : kind === 'tunnel' ? -0.01 : (nextRandom() - 0.5) * 0.008;
-    const width = laneWidth * 8;
+  const width = laneWidth * 8 + medianWidth;
     const segment: RoadSegmentDefinition = {
       id: `s${String(i + 1).padStart(2, '0')}`,
       kind,
@@ -149,11 +195,12 @@ export function createRoadNetwork(options: RoadNetworkOptions = {}): RoadNetwork
       position: position.clone(),
       yaw,
       pitch,
+      medianWidth,
       ...(kind === 'narrowing' ? { narrowingFrom: 4, narrowingTo: 2 } : {}),
     };
     segments.push(segment);
     group.add(placeSegment(segment));
     position = position.clone().add(new THREE.Vector3(Math.sin(yaw) * segmentLength, Math.sin(pitch) * segmentLength, Math.cos(yaw) * -segmentLength));
   }
-  return { group, segments, laneWidth, lanesPerDirection: 4 };
+  return { group, segments, laneWidth, lanesPerDirection: 4, medianWidth };
 }

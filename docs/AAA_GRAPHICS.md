@@ -2,28 +2,26 @@
 
 ## Direction
 
-The driving scene uses a restrained night-Almaty direction: dark blue-grey
-surfaces, warm sodium lamps, gold lane markings, and a thin glass-like UI layer.
-The memorable detail is the warm light reflected in wet asphalt, keeping the
-road readable without turning the scene into a neon arcade palette.
+The default driving scene is a clear daylight Almaty highway. The visual anchor
+is a broad eight-lane road with a physical median, repeated lane dashes,
+shoulder lines, guardrails and infrastructure that remains legible at speed.
+Night and wet-road palettes remain available as explicit rendering options.
 
 ## Changes
 
-- Added shared PBR material and renderer configuration helpers in
-  `src/rendering/` (ACES tone mapping, sRGB output, soft shadows, wetness-aware
-  asphalt and emissive lamps).
-- Improved procedural road materials with wet sheen, stronger lane-marking
-  response, tunnel ceiling lamps, and existing bridge/tunnel meshes retained.
-- Upgraded the UI with a restrained premium panel treatment, focus-visible
-  controls, responsive touch targets, contrastier status text, and subtle
-  motion/lighting accents.
-- Kept the change integration-safe: `src/main.ts` was not modified. The new
-  rendering helpers are intended for the next scene integration pass.
+- Added a daylight-first PBR palette using `MeshPhysicalMaterial`, procedural
+  normal/roughness maps, clearcoat, ACES filmic tone mapping, sRGB output and
+  physically-correct lights.
+- Rebuilt road segments with four lanes in each direction, a raised median,
+  dashed lane markings, shoulder markings, guardrail beams/posts and retained
+  bridge, tunnel and interchange structures.
+- Added dedicated environment collections for Almaty buildings, trees and
+  street lamps while retaining mountains, signs and the fuel station.
+- Kept the change integration-safe: `src/main.ts` was not modified.
 
 ## Visual evidence
 
-No before/after browser screenshots were captured in this isolated pass because
-the current scene bootstrap is intentionally unchanged and does not yet import
-the new rendering helpers. The code was verified by TypeScript build and unit
-tests; screenshot capture belongs to the integration pass that wires the road
-network and environment into the live scene.
+This scope intentionally does not alter `src/main.ts`, so the live bootstrap
+still renders its legacy scene until a separate integration task imports the
+world/environment/rendering factories. The new modules are covered by unit
+contracts and are ready for that integration without silently changing gameplay.

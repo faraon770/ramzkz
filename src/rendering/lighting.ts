@@ -7,6 +7,13 @@ export interface LightingPreset {
   color: THREE.Color;
 }
 
+export const DAY_ALMATY: LightingPreset = {
+  ambient: 0.72,
+  sun: 3.2,
+  fog: 0.012,
+  color: new THREE.Color(0xfff0cf),
+};
+
 export const NIGHT_ALMATY: LightingPreset = {
   ambient: 0.32,
   sun: 0.12,
@@ -14,24 +21,24 @@ export const NIGHT_ALMATY: LightingPreset = {
   color: new THREE.Color(0x9bb2d1),
 };
 
-export function createLighting(preset: LightingPreset = NIGHT_ALMATY): THREE.Group {
+export function createLighting(preset: LightingPreset = DAY_ALMATY): THREE.Group {
   const group = new THREE.Group();
   group.name = 'rmz-lighting-rig';
   const ambient = new THREE.HemisphereLight(0x8fa8c9, 0x11151c, preset.ambient);
   ambient.name = 'sky-fill';
   group.add(ambient);
-  const moon = new THREE.DirectionalLight(preset.color, preset.sun);
-  moon.name = 'moon-key';
-  moon.position.set(-35, 55, 20);
-  moon.castShadow = true;
-  moon.shadow.mapSize.set(2048, 2048);
-  moon.shadow.camera.near = 1;
-  moon.shadow.camera.far = 180;
-  moon.shadow.camera.left = -70;
-  moon.shadow.camera.right = 70;
-  moon.shadow.camera.top = 70;
-  moon.shadow.camera.bottom = -70;
-  group.add(moon);
+  const key = new THREE.DirectionalLight(preset.color, preset.sun);
+  key.name = preset === NIGHT_ALMATY ? 'moon-key' : 'sun-key';
+  key.position.set(-45, 80, 35);
+  key.castShadow = true;
+  key.shadow.mapSize.set(2048, 2048);
+  key.shadow.camera.near = 1;
+  key.shadow.camera.far = 220;
+  key.shadow.camera.left = -90;
+  key.shadow.camera.right = 90;
+  key.shadow.camera.top = 90;
+  key.shadow.camera.bottom = -90;
+  group.add(key);
   return group;
 }
 

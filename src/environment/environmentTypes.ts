@@ -10,4 +10,7 @@ export interface Environment {
   signs: THREE.Object3D[];
   fuelStations: THREE.Object3D[];
   mountains: THREE.Object3D[];
+  buildings: THREE.Object3D[];
+  streetLamps: THREE.Object3D[];
+  trees: THREE.Object3D[];
 }

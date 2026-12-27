@@ -1,14 +1,19 @@
 import * as THREE from 'three';
 import { Environment, EnvironmentOptions } from './environmentTypes';
+import { createStreetLamp } from '../rendering/lighting';
+import { createSurfacePalette } from '../rendering/materials';
 
-const mountainMaterial = new THREE.MeshStandardMaterial({ color: 0x45494e, roughness: 1 });
-const rockMaterial = new THREE.MeshStandardMaterial({ color: 0x68645d, roughness: 1 });
-const buildingMaterial = new THREE.MeshStandardMaterial({ color: 0x303740, roughness: 0.7, metalness: 0.15 });
-const glassMaterial = new THREE.MeshStandardMaterial({ color: 0x6b91a5, roughness: 0.25, metalness: 0.4, emissive: 0x101d24 });
-const signMaterial = new THREE.MeshStandardMaterial({ color: 0x23634f, roughness: 0.75 });
+const palette = createSurfacePalette({ wetness: 0.12, night: false });
+const mountainMaterial = new THREE.MeshPhysicalMaterial({ color: 0x68777b, roughness: 0.96, metalness: 0.02 });
+const rockMaterial = palette.concrete;
+const buildingMaterial = new THREE.MeshPhysicalMaterial({ color: 0x9a8f83, roughness: 0.72, metalness: 0.12, clearcoat: 0.08 });
+const glassMaterial = new THREE.MeshPhysicalMaterial({ color: 0x9cc4d3, roughness: 0.16, metalness: 0.22, transmission: 0.22, transparent: true, opacity: 0.78, clearcoat: 0.6 });
+const signMaterial = new THREE.MeshPhysicalMaterial({ color: 0x17624f, roughness: 0.48, metalness: 0.1, clearcoat: 0.25 });
 const signTextMaterial = new THREE.MeshBasicMaterial({ color: 0xffe6a0 });
-const fuelMaterial = new THREE.MeshStandardMaterial({ color: 0x2a2a2a, roughness: 0.8 });
-const fuelLightMaterial = new THREE.MeshStandardMaterial({ color: 0xffb443, emissive: 0xb8540c, emissiveIntensity: 2 });
+const fuelMaterial = new THREE.MeshPhysicalMaterial({ color: 0x2a2a2a, roughness: 0.55, metalness: 0.55 });
+const fuelLightMaterial = new THREE.MeshPhysicalMaterial({ color: 0xffb443, emissive: 0xb8540c, emissiveIntensity: 2, clearcoat: 0.35 });
+const treeTrunkMaterial = new THREE.MeshPhysicalMaterial({ color: 0x554238, roughness: 0.92 });
+const treeCanopyMaterial = new THREE.MeshPhysicalMaterial({ color: 0x2e6b45, roughness: 0.88, clearcoat: 0.04 });
 
 function seeded(seed: number): () => number {
   let state = seed >>> 0;
@@ -50,6 +55,20 @@ function createBuilding(index: number, x: number, z: number, height: number): TH
     building.add(windows);
   }
   return building;
+}
+
+function createTree(index: number, x: number, z: number, scale: number): THREE.Group {
+  const tree = new THREE.Group();
+  tree.name = `almaty-tree:${index}`;
+  tree.position.set(x, 0, z);
+  const trunk = mesh(`tree-trunk:${index}`, new THREE.CylinderGeometry(0.22 * scale, 0.34 * scale, 2.8 * scale, 8), treeTrunkMaterial);
+  trunk.position.y = 1.4 * scale;
+  tree.add(trunk);
+  const canopy = mesh(`tree-canopy:${index}`, new THREE.IcosahedronGeometry(1.7 * scale, 1), treeCanopyMaterial);
+  canopy.position.y = 3.5 * scale;
+  canopy.scale.set(1, 1.2, 1);
+  tree.add(canopy);
+  return tree;
 }
 
 function createSign(index: number, x: number, z: number, label: string): THREE.Group {
@@ -97,6 +116,9 @@ export function createEnvironment(options: EnvironmentOptions = {}): Environment
   const signs: THREE.Object3D[] = [];
   const fuelStations: THREE.Object3D[] = [];
   const mountains: THREE.Object3D[] = [];
+  const buildings: THREE.Object3D[] = [];
+  const streetLamps: THREE.Object3D[] = [];
+  const trees: THREE.Object3D[] = [];
 
   for (let i = 0; i < 7; i += 1) {
     const angle = (i / 7) * Math.PI * 2;
@@ -106,7 +128,22 @@ export function createEnvironment(options: EnvironmentOptions = {}): Environment
   }
   for (let i = 0; i < 12; i += 1) {
     const side = i % 2 === 0 ? -1 : 1;
-    group.add(createBuilding(i, side * (18 + nextRandom() * 45), -25 - i * 25, 10 + nextRandom() * 28));
+    const building = createBuilding(i, side * (24 + nextRandom() * 58), -25 - i * 25, 10 + nextRandom() * 28);
+    buildings.push(building);
+    group.add(building);
+  }
+  for (let i = 0; i < 22; i += 1) {
+    const side = i % 2 === 0 ? -1 : 1;
+    const tree = createTree(i, side * (14 + nextRandom() * 12), -8 - i * 18, 0.8 + nextRandom() * 0.55);
+    trees.push(tree);
+    group.add(tree);
+  }
+  for (let i = 0; i < 12; i += 1) {
+    const side = i % 2 === 0 ? -1 : 1;
+    const lamp = createStreetLamp(new THREE.Vector3(side * 6.8, 0, -18 - i * 24), 0xffd49b);
+    lamp.name = `street-lamp:${i}`;
+    streetLamps.push(lamp);
+    group.add(lamp);
   }
   for (const [index, item] of ['МЕДЕУ', 'АЛМАТЫ', 'САИНА', 'ОГРАНИЧЕНИЕ 80'].entries()) {
     const sign = createSign(index, index % 2 === 0 ? -6 : 6, -45 - index * 85, item);
@@ -116,5 +153,5 @@ export function createEnvironment(options: EnvironmentOptions = {}): Environment
   const station = createFuelStation(0, 22, -155);
   fuelStations.push(station);
   group.add(station);
-  return { group, signs, fuelStations, mountains };
+  return { group, signs, fuelStations, mountains, buildings, streetLamps, trees };
 }

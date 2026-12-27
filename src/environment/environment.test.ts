@@ -10,8 +10,12 @@ describe('Almaty environment', () => {
     expect(environment.mountains).toHaveLength(7);
     expect(environment.signs).toHaveLength(4);
     expect(environment.fuelStations).toHaveLength(1);
+    expect(environment.buildings).toHaveLength(12);
+    expect(environment.trees).toHaveLength(22);
+    expect(environment.streetLamps).toHaveLength(12);
     expect(names.filter((name) => name.startsWith('almaty-building:'))).toHaveLength(12);
     expect(names).toContain('fuel-canopy:0');
+    expect(names).toContain('street-lamp:0');
     expect(names.some((name) => name.startsWith('road-sign:медеу:'))).toBe(true);
   });
 

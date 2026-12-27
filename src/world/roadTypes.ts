@@ -20,6 +20,7 @@ export interface RoadSegmentDefinition {
   pitch: number;
   narrowingFrom?: number;
   narrowingTo?: number;
+  medianWidth?: number;
 }
 
 export interface RoadNetworkOptions {
@@ -34,4 +35,5 @@ export interface RoadNetwork {
   segments: RoadSegmentDefinition[];
   laneWidth: number;
   lanesPerDirection: number;
+  medianWidth: number;
 }
