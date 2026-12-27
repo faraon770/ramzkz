@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import fs from 'node:fs';
 
-const screenshotDir = 'test-results/visual-qa';
+const screenshotDir = 'docs/screenshots/ui-camera';
 
 test.describe('RMZ KZ visual QA', () => {
   test.beforeEach(async ({ page }, testInfo) => {
@@ -47,5 +47,34 @@ test.describe('RMZ KZ visual QA', () => {
     await page.getByRole('button', { name: /ГАРАЖ/ }).click();
     await expect(page.locator('h2')).toBeVisible();
     await page.screenshot({ path: `${runDir}/garage-mobile.png`, fullPage: true });
+  });
+
+  test('captures compact HUD and every camera anchor', async ({ page }, testInfo) => {
+    const runDir = `${screenshotDir}/${testInfo.project.name}`;
+    await page.goto('/');
+    await page.getByRole('button', { name: /НА ЛИНИЮ/ }).click();
+    await expect(page.locator('#scene')).toBeVisible();
+    await page.screenshot({ path: `${runDir}/drive-chase.png`, fullPage: true });
+    await page.keyboard.press('c');
+    await page.screenshot({ path: `${runDir}/drive-photo.png`, fullPage: true });
+    await page.keyboard.press('c');
+    await page.screenshot({ path: `${runDir}/drive-cockpit.png`, fullPage: true });
+    await page.keyboard.press('c');
+    await page.screenshot({ path: `${runDir}/drive-hood.png`, fullPage: true });
+  });
+
+  test('keeps the driving overlay inside a mobile landscape safe area', async ({ page }, testInfo) => {
+    const runDir = `${screenshotDir}/${testInfo.project.name}`;
+    await page.setViewportSize({ width: 844, height: 390 });
+    await page.goto('/');
+    await page.getByRole('button', { name: /НА ЛИНИЮ/ }).click();
+    await expect(page.locator('#scene')).toBeVisible();
+    const hud = await page.locator('.hud').boundingBox();
+    const controls = await page.locator('.touch').boundingBox();
+    expect(hud).not.toBeNull();
+    expect(controls).not.toBeNull();
+    expect(hud!.y + hud!.height).toBeLessThan(220);
+    expect(controls!.y).toBeGreaterThan(260);
+    await page.screenshot({ path: `${runDir}/drive-mobile-landscape.png`, fullPage: true });
   });
 });

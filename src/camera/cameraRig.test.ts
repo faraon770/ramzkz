@@ -19,7 +19,16 @@ describe('CameraRig', () => {
     rig.setMode('hood');
     rig.update(vehicle, 1 / 60);
     expect(rig.camera.position.x).toBeCloseTo(10, 4);
-    expect(rig.camera.position.z).toBeCloseTo(-5.55, 4);
+    expect(rig.camera.position.z).toBeCloseTo(-5.62, 4);
     expect(rig.camera.fov).toBe(72);
+  });
+
+  it('keeps a complete vehicle in the chase framing and exposes stable anchors', () => {
+    const rig = new CameraRig({ followSmoothing: 1, vehicleLength: 5.1, vehicleHeight: 1.6 });
+    const chase = rig.getAnchor('chase');
+    expect(chase.position.z).toBeGreaterThan(7.8);
+    expect(chase.position.y).toBeGreaterThan(2.7);
+    expect(rig.getAnchor('cockpit').fov).toBe(78);
+    expect(rig.getAnchor('hood').position.z).toBeLessThan(0);
   });
 });
