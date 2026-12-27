@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import fs from 'node:fs';
 
-const screenshotDir = 'test-results/visual-qa';
+const screenshotDir = 'docs/screenshots/ui-camera';
 
 test.describe('RMZ KZ visual QA', () => {
   test.beforeEach(async ({ page }, testInfo) => {
