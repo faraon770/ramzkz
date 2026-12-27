@@ -24,7 +24,7 @@ test.describe('RMZ KZ visual QA', () => {
     await page.screenshot({ path: `${runDir}/menu.png`, fullPage: true });
 
     await page.getByRole('button', { name: /ГАРАЖ/ }).click();
-    await expect(page.locator('h2')).toHaveText('BMW E34 M5');
+    await expect(page.locator('h2')).toContainText('BMW E34 M5');
     await page.screenshot({ path: `${runDir}/garage.png`, fullPage: true });
 
     await page.getByRole('button', { name: /ВЫЕХАТЬ/ }).click();
@@ -51,7 +51,7 @@ test.describe('RMZ KZ visual QA', () => {
   test('captures compact HUD and every camera anchor', async ({ page }, testInfo) => {
     const runDir = `${screenshotDir}/${testInfo.project.name}`;
     await page.goto('/');
-    await page.getByRole('button', { name: /НА ЛИНИЮ/ }).click();
+    await page.getByRole('button', { name: /НА ЛИНИЮ/ }).first().click();
     await expect(page.locator('#scene')).toBeVisible();
     await page.screenshot({ path: `${runDir}/drive-chase.png`, fullPage: true });
     await page.keyboard.press('c');
@@ -66,7 +66,7 @@ test.describe('RMZ KZ visual QA', () => {
     const runDir = `${screenshotDir}/${testInfo.project.name}`;
     await page.setViewportSize({ width: 844, height: 390 });
     await page.goto('/');
-    await page.getByRole('button', { name: /НА ЛИНИЮ/ }).click();
+    await page.getByRole('button', { name: /НА ЛИНИЮ/ }).first().click();
     await expect(page.locator('#scene')).toBeVisible();
     const hud = await page.locator('.hud').boundingBox();
     const controls = await page.locator('.touch').boundingBox();

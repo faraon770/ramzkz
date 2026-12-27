@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "defaults": {
+    "textureMaxSize": 1024,
+    "compression": "meshopt",
+    "textureCompression": "webp",
+    "lodRatios": [1, 0.6, 0.25],
+    "lodNames": ["hero", "mid", "far"]
+  },
+  "profiles": {
+    "player": { "maxTriangles": 150000, "textureMaxSize": 1024, "lodRatios": [1, 0.6, 0.25] },
+    "traffic": { "maxTriangles": 20000, "textureMaxSize": 1024, "lodRatios": [1, 0.55, 0.2] },
+    "distant": { "maxTriangles": 8000, "textureMaxSize": 512, "lodRatios": [1, 0.35, 0.12] }
+  }
+}

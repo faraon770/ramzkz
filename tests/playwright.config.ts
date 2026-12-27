@@ -7,10 +7,13 @@ export default defineConfig({
   testMatch: /.*\.pw\.ts/,
   timeout: 30_000,
   expect: { timeout: 5_000 },
-  fullyParallel: true,
+  // A single Vite webServer is shared by both projects. Running all projects in
+  // parallel can race the server lifecycle and produce false ERR_CONNECTION_REFUSED
+  // failures before the page is even loaded.
+  fullyParallel: false,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
-  workers: process.env.CI ? 1 : undefined,
+  workers: 1,
   reporter: process.env.CI
     ? [['list'], ['html', { outputFolder: 'playwright-report', open: 'never' }], ['junit', { outputFile: 'test-results/junit.xml' }]]
     : [['list'], ['html', { outputFolder: 'playwright-report', open: 'never' }]],
