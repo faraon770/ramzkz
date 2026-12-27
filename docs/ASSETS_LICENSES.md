@@ -1,80 +1,64 @@
-# RMZ KZ — проверка легальных vehicle assets
+# RMZ KZ — проверка Sketchfab vehicle assets
 
 Дата проверки: 2026-12-27
+Область: точные URL из технического задания
 Статус: исследование; бинарные файлы не скачивались и в игру не добавлялись.
 
-## Критерий допуска
+## Как читать результаты
 
-Asset допускается в публичную веб-игру только если одновременно подтверждены:
+`Download` означает, что на карточке отображается кнопка загрузки модели или это подтверждено индексированной карточкой Sketchfab. Это не означает, что файл разрешено перераспределять в публичной игре.
 
-1. прямая страница источника и автор;
-2. лицензия, разрешающая коммерческое использование и перераспределение;
-3. понятное происхождение геометрии, материалов и текстур;
-4. соответствие нужной модификации либо явная маркировка как оригинального/стилизованного substitute.
+`Карточка заявляет` означает только метаданные, опубликованные пользователем Sketchfab. Для публичного коммерческого проекта отдельно требуется проверить происхождение геометрии, текстур и брендинга. Реальная марка автомобиля и её эмблемы также не становятся свободными по лицензии 3D-файла.
 
-Свободная загрузка, отметка `downloadable` или пользовательская карточка Sketchfab сами по себе не подтверждают цепочку прав на геометрию реального автомобиля, логотипы и производные материалы. Поэтому найденные брендированные модели не объявляются безопасными к интеграции без письменного подтверждения автора и проверки исходников.
+Правило RMZ KZ: модель не включается в репозиторий, пока не подтверждены лицензия на перераспределение, авторство/upstream-происхождение и отсутствие конфликтующих ограничений. Поэтому в рамках этой проверки файлы не скачивались.
 
-## Результат по девяти автомобилям из ТЗ
+## Результаты по URL из ТЗ
 
-| Автомобиль | Проверенный источник | Автор / лицензия | Формат | Статус для RMZ KZ |
-|---|---|---|---|---|
-| BMW E34 M5 3.8 | [Sketchfab — E34 tag](https://sketchfab.com/tags/e34) | Автор и лицензия конкретного результата не подтверждены карточкой тега | Не подтверждён | **Не допускать**: нет проверяемой лицензии точной модели |
-| BMW E60 M5 V10 | [BMW M5 (E60)](https://sketchfab.com/3d-models/bmw-m5-e60-02b103c91e0947cb940a769851e69dd6) | Mona x Supercars; карточка заявляет CC BY, но происхождение геометрии нужно подтвердить у автора | Downloadable, формат проверить в карточке | **Условный кандидат**: запросить подтверждение прав и сохранить атрибуцию; не включать автоматически |
-| Lada Priora Turbo | [LADA Priora](https://sketchfab.com/3d-models/lada-priora-9d3fd7a870464a33a98fda41c818578b) | Лицензия и право на точную Turbo-модификацию не подтверждены | Не подтверждён | **Не допускать** |
-| Toyota Camry XV70 3.5 V6 | [2022 Toyota Camry XV70 Hybrid](https://sketchfab.com/3d-models/2022-toyota-camry-xv70-hybrid-032e14c718cb4e7e8fbd5b968cb79d04) | Заявлена CC BY-NC-SA; описание содержит сторонние кредиты, включая GTA-модификацию | Не использовать | **Не допускать**: другая силовая версия и неочищенная цепочка прав |
-| Toyota Camry XV80 2.5 Hybrid | [2025 Toyota Camry XV80 Hybrid](https://sketchfab.com/3d-models/2025-toyota-camry-xv80-hybrid-53f8cbf2483940fba956f4e740a3a4ae) | Заявлена CC BY-NC-SA; описание ссылается на внешний исходный 3D-модельный материал | Не использовать | **Не допускать** до письменного разрешения всех upstream-авторов |
-| Mercedes-Benz W124 E500 | [Mercedes W124](https://sketchfab.com/3d-models/mercedes-w124-4f6f1811e7de4065a52e95a716bbce98) | Страница заявляет CC BY; авторство исходной геометрии и именно E500 не подтверждены | Downloadable, формат проверить в карточке | **Только референс**: не выдавать за E500 и не включать без проверки происхождения |
-| Lexus GS430 S190 | [Sketchfab — Lexus GS tag](https://sketchfab.com/tags/lexusgs) | Лицензия конкретной карточки `2004 Lexus GS 430` не подтверждена | Не подтверждён | **Не допускать** |
-| Lexus LS460 AWD | Точный LS460 AWD с подтверждёнными GLB/GLTF и лицензией в проверенных источниках не найден | — | — | **Не найдено**; нужен оригинальный substitute или письменная лицензия |
-| Mercedes-AMG G63 4.0 Biturbo | [Brabus G63](https://sketchfab.com/3d-models/brabus-g63-de28fddeadd942649162aa58606e8f31) | Страница заявляет CC BY; это Brabus G63 800 Widestar 2020, а не штатный AMG G63 | Downloadable, формат проверить в карточке | **Не допускать как точный G63** |
+| Автомобиль | Точный URL | Автор карточки | Download | Лицензия, указанная карточкой | Решение RMZ KZ |
+|---|---|---|---|---|---|
+| Lada Priora | [VAZ Priora FREE](https://sketchfab.com/3d-models/vaz-priora-free-8e04c24b03fc4a8fb01c6c064dbd6074) | Haderium (`@apophisalkogang`) | Да | CC BY | **Не скачивать**: 1M треугольников; происхождение геометрии и права на бренд/модель не подтверждены автором |
+| Toyota Camry XV80 | [CAMRY XV80 2025](https://sketchfab.com/3d-models/camry-xv80-2025-1cac877105eb4188ba92e8e4991a8213) | John Smith (`@johnsmith1202`) | Да | CC BY по доступной карточке/индексу | **Не скачивать**: нужна проверка upstream-источников и прав на бренд; карточка недостаточна для redistribution clearance |
+| Mercedes-Benz W124 E500 | [Mercedes-Benz 500E (W124)](https://sketchfab.com/3d-models/mercedes-benz-500e-w124-a7aaa03209bd46a2a37e294935367bd7) | DR1KING100K | Да | CC BY | **Не скачивать**: карточка соответствует 500E, но происхождение кузова, текстур и брендовых элементов не подтверждено |
+| BMW E34 | [BMW E34 5-Series 1987–1996](https://sketchfab.com/3d-models/bmw-e34-5-series-1987-1996-1cdb8a361e5c487c9218bbccd2575efa) | Mercedesiarz_2025 (`@szymonpasterczyk`) | Да | CC BY | **Не скачивать**: 611.6k треугольников; нет подтверждённой цепочки прав на исходники |
+| BMW E60, вариант 1 | [BMW M5 e60](https://sketchfab.com/3d-models/bmw-m5-e60-8e36837e02ea4b1c8f19fc45e7da53cb) | stangaub | Да | CC BY | **Не скачивать**: 3.5M треугольников; требуется подтверждение происхождения и отдельная оптимизация после разрешения |
+| BMW E60, вариант 2 | [BMW 5-Series E60 2008](https://sketchfab.com/3d-models/bmw-5-series-e60-2008-d1d98103c93142c9a54b217675d91165) | Не подтверждено в доступной карточке | Статус не подтверждён | Лицензия не подтверждена | **Не скачивать** |
+| Toyota Camry XV70 | [2022 Toyota Camry XV70 Hybrid](https://sketchfab.com/3d-models/2022-toyota-camry-xv70-hybrid-7dfec078039643fe8480bbf24c7cb683) | 007 (`@tangwang920`) | Да | CC BY по доступной карточке/индексу | **Не скачивать**: в ранее сохранённых исследованиях фигурировала другая лицензия и сторонние кредиты; конфликт нужно разрешить у автора до использования |
+| Lexus GS430 | [2004 Lexus GS 430](https://sketchfab.com/3d-models/2004-lexus-gs-430-a9f5713e8a4349458085b96d9fea4000) | OUTPISTON | Да | CC BY-NC-SA | **Запрещено для RMZ KZ**: NonCommercial и ShareAlike несовместимы с планируемой публичной коммерческой переработкой |
+| Mercedes-AMG G63, вариант 1 | [2020 Mercedes-Benz G-Class AMG G 63](https://sketchfab.com/3d-models/2020-mercedes-benz-g-class-amg-g-63-64db1862be754722bbf4f23695bf06a5) | Ddiaz Design (`@ddiaz-design`) | Да | CC BY-NC-SA | **Запрещено**: описание указывает `Based on a CSR2 3d model` и сторонние кредиты; NonCommercial/ShareAlike и upstream-риск |
+| Mercedes-AMG G63, вариант 2 | [Mercedes-Benz G63 AMG (W464)](https://sketchfab.com/3d-models/mercedes-benz-g63-amg-w464-3b25ec59233a4a82a6732b0a1419e553) | ceron_alex (`@ceron_alex`) | Да | CC BY-NC | **Запрещено**: NonCommercial прямо исключает коммерческое использование |
 
-Итог: на дату проверки нет ни одной найденной модели, которую можно одновременно подтвердить как точную модификацию из ТЗ, легально очищенную по происхождению и безопасную для включения в публичный репозиторий без дополнительного разрешения. Это не блокирует оригинальные модели без эмблем и торговых марок.
+## Вывод по допуску
 
-## Разрешённые оригинальные и CC0 alternatives
+На основании только открытых карточек Sketchfab ни одна из перечисленных брендированных моделей не допущена в публичный RMZ KZ. Даже CC BY-карточки требуют письменного подтверждения автора о происхождении mesh/текстур и праве на перераспределение в составе веб-игры. Модели с `NC` или `NC-SA` не скачиваются.
 
-Эти наборы легальны для использования, но **не являются точными копиями** BMW, Lada, Toyota, Mercedes или Lexus. Их можно применять как трафик, временный визуальный класс или основу для полностью оригинальных кузовов без логотипов.
+### Что можно запросить у автора перед скачиванием
 
-| Asset | Автор | Лицензия и подтверждение | Пригодность |
-|---|---|---|---|
-| [Kenney Car Kit](https://kenney-assets.itch.io/car-kit) | Kenney (Assets) | CC0 1.0; страница прямо разрешает commercial use и перераспределение; более 40 моделей, OBJ/FBX/glTF | **Рекомендуется для трафика** и оригинальных стилизованных машин; low-poly, не точные автомобили из ТЗ |
-| [Quaternius Cars Pack](https://quaternius.com/packs/cars.html) | Quaternius | CC0; 8 моделей, FBX/OBJ/Blend; страница указывает personal и commercial use | **Рекомендуется для трафика**; перед web-интеграцией конвертировать в GLB и сохранить `License.txt` из архива |
-| [Khronos ToyCar](https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/ToyCar) | Guido Odendahl; scene/material edits Eric Chadwick | [LICENSE.md](https://github.com/KhronosGroup/glTF-Sample-Assets/blob/main/Models/ToyCar/LICENSE.md): model files CC0-1.0; logos/trademarks excluded | Только технический тест GLB/PBR/import; не игровой автомобиль из ТЗ |
-| [Khronos Car Concept](https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept) | Darmstadt Graphics Group GmbH / Khronos sample assets | [REUSE.toml](https://github.com/KhronosGroup/glTF-Sample-Assets/blob/main/REUSE.toml): CC BY-4.0 для asset; Khronos marks/trademarks исключены | Лучший легальный **оригинальный concept-car substitute**; нужна атрибуция, удаление/неиспользование исключённых знаков |
-| [Kenney City Kit (Roads)](https://kenney-assets.itch.io/city-kit-roads) | Kenney (Assets) | CC0 1.0; более 65 моделей, glTF/OBJ/FBX/DAE/STL; commercial use разрешён | **Рекомендуется для трафика и дороги**: барьеры, highway pieces, фонари, construction fences |
-| [Poly Haven — models](https://polyhaven.com/models) | Poly Haven и указанные авторы | [License](https://polyhaven.com/license): все модели CC0, original/donated work, redistribution разрешена | Окружение, props и материалы; конкретная машина должна быть проверена на странице asset |
+1. Подтверждение, что автор владеет mesh, текстурами, материалами и интерьером либо имеет право их перераспределять.
+2. Явное разрешение включить оптимизированный GLB и производные LOD в open-source репозиторий и GitHub Pages.
+3. Подтверждение отсутствия extracted assets из игр/конфигураторов, включая CSR2, GTA, Forza и закрытые каталоги.
+4. Полное имя/ссылку автора для атрибуции и текст обязательной лицензии.
 
-## Трафик: безопасная комбинация
+## Разрешённые alternatives для текущего проекта
 
-Для NPC-трафика без сомнительных GTA/Forza extracts рекомендуется:
+Эти ресурсы не являются точными BMW, Lada, Toyota, Mercedes или Lexus и не должны называться такими в UI:
 
-1. Kenney Car Kit как основной набор машин, фургонов и грузовых вариантов.
-2. Quaternius Cars Pack как второй силуэтный набор после конвертации FBX/OBJ/Blend → GLB.
-3. Kenney City Kit (Roads) для road props, барьеров, фонарей и дорожных деталей.
-4. Оригинальный non-branded concept-car на базе Khronos Car Concept для нескольких premium NPC.
-
-Каждый экспортированный GLB должен иметь рядом `ASSET_LICENSE.json` с URL, автором, SPDX-идентификатором, датой проверки и SHA-256 архива/файла. Нельзя переименовывать CC0 stylized vehicle в `BMW E34`, `Camry` или другую реальную модель и тем самым создавать ложное соответствие ТЗ.
-
-## Рекомендация по девяти playable cars
-
-Безопасный производственный вариант — заказать или создать оригинальные кузова, вдохновлённые классом и пропорциями целевых машин, но без эмблем, шильдиков и защищённых текстур; в UI использовать нейтральные названия (`E34-class`, `W124-class` и т. п.) до получения лицензии. Для exact branded cars нужны письменные права от автора конкретной 3D-модели и отдельная проверка использования автомобильных товарных знаков.
+| Asset | Лицензия | Использование |
+|---|---|---|
+| [Kenney Car Kit](https://kenney-assets.itch.io/car-kit) | CC0 1.0 | Трафик и оригинальные стилизованные автомобили |
+| [Quaternius Cars Pack](https://quaternius.com/packs/cars.html) | CC0 | Трафик после конвертации в GLB; сохранить License.txt |
+| [Khronos Car Concept](https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept) | CC BY 4.0 | Оригинальный concept-car substitute с атрибуцией |
+| [Poly Haven](https://polyhaven.com/license) | CC0 | Окружение, props и материалы; проверять конкретный asset |
 
 ## Что сознательно не сделано
 
-- Модели и текстуры не скачивались.
-- Сомнительные пользовательские модели и GTA/Forza extracts не включались.
-- В `src/` и runtime не вносились изменения.
-- CC0 alternatives не выдаются за точные автомобили из ТЗ.
+- Модели по этим URL не скачивались.
+- Ни одна карточка не была выдана за юридически очищенный asset.
+- В `src/` не вносились изменения.
+- Красный/прямоугольный placeholder не был заменён сомнительным файлом.
 
-## Следующие действия
+## Источники проверки
 
-1. Для трафика выбрать Kenney Car Kit + Quaternius и проверить содержимое архивов перед коммитом.
-2. Для playable roster заказать/создать 9 оригинальных non-branded GLB либо получить письменные разрешения на exact models.
-3. При добавлении каждого asset сохранить лицензию, автора, URL и checksum в репозитории.
-
-## Лицензионные справочники
-
-- [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/)
-- [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/)
-- [Creative Commons Attribution-NonCommercial-ShareAlike 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)
-- [Sketchfab — license overview](https://sketchfab.com/blogs/community/wp-content/uploads/2021/08/seller-handbook-2021.pdf#page=12)
-
+- [Sketchfab license overview](https://sketchfab.com/blogs/community/wp-content/uploads/2021/08/seller-handbook-2021.pdf#page=12)
+- [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)
+- [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)
